@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "flask",
+  "functions": {
+    "app.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{frontend/**,components/**,examples/**,scripts/**,backend/*test*.py,PHASE*.md,*.bat}"
+    }
+  }
+}
