@@ -1,0 +1,8 @@
+node_modules/
+.env
+
+# Runtime JSON state and recovery files (never commit)
+smartsales_state.json
+.smartsales.lock
+.backups/
+.write-*.tmp

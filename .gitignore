@@ -1,0 +1,27 @@
+# Installed dependencies and generated files
+**/node_modules/
+**/venv/
+**/.venv/
+**/__pycache__/
+*.py[cod]
+**/build/
+**/dist/
+**/coverage/
+.pytest_cache/
+*.log
+# Environment secrets (keep templates)
+.env
+.env.*
+*.env
+!.env.example
+# Local mutable data and backups
+.local-data/
+.local-backups/
+# IDE/OS
+.DS_Store
+Thumbs.db
+.vscode/
+# Keep package-lock.json committed after npm install.
+
+.demo-data/
+.demo-archive-*/
