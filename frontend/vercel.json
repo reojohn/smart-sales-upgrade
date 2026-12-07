@@ -1,4 +1,9 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "create-react-app",
+  "buildCommand": "CI=false npm run build",
+  "installCommand": "npm ci --include=dev",
+  "outputDirectory": "build",
   "rewrites": [
     {
       "source": "/api/:path*",
