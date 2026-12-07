@@ -1,6 +1,6 @@
 import React, {Suspense, lazy, useEffect, useState} from "react";
 import {BrowserRouter, Routes, Route, NavLink, Link, useLocation, Navigate} from "react-router-dom";
-import {ChartBarSquareIcon, HomeIcon, ChartBarIcon, CubeIcon, ReceiptPercentIcon, ArrowsRightLeftIcon, CpuChipIcon, Cog6ToothIcon, PlusIcon, Bars3Icon, XMarkIcon, SunIcon, MoonIcon, ChevronDoubleLeftIcon, ChevronDoubleRightIcon, PresentationChartLineIcon, ChartPieIcon, DocumentChartBarIcon} from "@heroicons/react/24/outline";
+import {HomeIcon, ChartBarIcon, CubeIcon, ReceiptPercentIcon, ArrowsRightLeftIcon, CpuChipIcon, Cog6ToothIcon, PlusIcon, Bars3Icon, XMarkIcon, SunIcon, MoonIcon, ChevronDoubleLeftIcon, ChevronDoubleRightIcon, PresentationChartLineIcon, ChartPieIcon, DocumentChartBarIcon} from "@heroicons/react/24/outline";
 import "./index.css";
 const Entry=lazy(()=>import("./components/HomePage"));
 const Dashboard=lazy(()=>import("./pages/Dashboard"));
@@ -41,7 +41,7 @@ function Shell(){
   <a href="#main-content" className="ss-skip" onClick={e=>{e.preventDefault();document.getElementById("main-content")?.focus()}}>Skip to content</a>
   {menu&&<button className="ss-scrim" aria-label="Close navigation" onClick={()=>setMenu(false)}/>}
   <aside className="ss-sidebar" aria-label="Main navigation">
-    <Link to="/" className="ss-brand" aria-label="SmartSales overview"><span className="ss-brand-icon"><ChartBarSquareIcon/></span><span className="ss-brand-copy"><strong>Smart<span>Sales</span></strong><small>SALES INTELLIGENCE</small></span></Link>
+    <Link to="/" className="ss-brand" aria-label="SmartSales overview"><img className="ss-brand-icon" src="/smartsales-brand.png" alt="" width={42} height={42} style={{display:"block",objectFit:"contain",background:"transparent",border:0}}/><span className="ss-brand-copy"><strong>Smart<span>Sales</span></strong><small>SALES INTELLIGENCE</small></span></Link>
     <div className="ss-nav-scroll">{links.map(([group,items])=><div className="ss-nav-group" key={group}><p>{group}</p>{items.map(([path,name,Icon])=><NavLink key={path} to={path} end={path==="/"} title={name} className={({isActive})=>`ss-nav-link ${isActive?"active":""}`}><Icon/><span>{name}</span></NavLink>)}</div>)}</div>
     <div className="ss-sidebar-bottom"><div className="ss-workspace"><span className="ss-dot"/><span>SmartSales workspace<small>{workspace?.synthetic?"Synthetic demo":"JSON storage"}</small></span></div><button className="ss-nav-link ss-collapse" title="Toggle sidebar" onClick={()=>setCompact(v=>!v)} aria-label="Toggle sidebar" aria-expanded={!compact}>{compact?<ChevronDoubleRightIcon/>:<ChevronDoubleLeftIcon/>}<span>Collapse sidebar</span></button></div>
   </aside>
