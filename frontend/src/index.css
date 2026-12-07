@@ -33,3 +33,167 @@ body{font-size:14px;line-height:1.55} .ss-shell{min-height:100dvh}.ss-main{min-h
 [data-theme="dark"] .ss-demo-banner strong{color:#f1cb80}
 .ss-readonly a[href="/entry"]{display:none!important}
 .ss-readonly button:disabled{cursor:not-allowed;opacity:.45}
+
+/* SmartSales app icon */
+.ss-brand-icon.ss-brand-image{background:transparent;border:0;overflow:hidden}
+.ss-brand-image img{display:block;width:100%;height:100%;object-fit:contain}
+
+
+/* Mobile compact layout — additive, scoped to the workspace.
+   Keep desktop layout, themes, branding and all business logic intact. */
+@media (max-width:800px){
+  .ss-shell .ss-main,.ss-shell .ss-main-content,.ss-shell .ss-main-content>*,
+  .ss-shell .ss-content,.ss-shell .ss-overview,.ss-shell .p7-root{min-width:0;max-width:100%}
+  .ss-shell .ss-topbar{height:auto;min-height:56px;padding:6px 10px;gap:6px;position:sticky;top:0}
+  .ss-shell .ss-top-left{flex:1;min-width:0;flex-wrap:nowrap;gap:7px}
+  .ss-shell .ss-topbar .ss-actions{flex:none;flex-wrap:nowrap;gap:5px}
+  .ss-shell .ss-breadcrumb{display:block;min-width:0;font-size:0;line-height:1.2}
+  .ss-shell .ss-breadcrumb>span{display:none}
+  .ss-shell .ss-breadcrumb>strong{display:block;font-size:13px;overflow-wrap:anywhere}
+  .ss-shell .ss-topbar .ss-icon{width:44px;min-height:44px;padding:8px;flex:none}
+  .ss-shell .ss-topbar .ss-primary{min-height:44px;padding:8px 10px;font-size:12px;flex:none}
+  .ss-shell .ss-topbar .ss-primary span{display:inline}
+  .ss-shell .ss-sidebar{width:min(270px,86vw);height:100vh;height:100dvh;padding:12px 10px max(10px,env(safe-area-inset-bottom));visibility:hidden}
+  .ss-shell.ss-menu-open .ss-sidebar{visibility:visible}
+  .ss-shell .ss-nav-scroll{min-height:0;overscroll-behavior:contain}
+  .ss-shell .ss-brand,.ss-shell.ss-compact .ss-brand{padding:2px 6px 14px;gap:9px}
+  .ss-shell .ss-brand .ss-brand-icon{width:38px;height:38px;object-fit:contain}
+  .ss-shell .ss-brand-copy strong{font-size:20px}
+  .ss-shell .ss-nav-group{margin-bottom:12px}
+  .ss-shell .ss-nav-group>p{margin-bottom:3px}
+  .ss-shell .ss-nav-link,.ss-shell.ss-compact .ss-nav-link{min-height:44px;padding:9px 10px;margin:1px 0}
+  .ss-shell .ss-sidebar-bottom{padding-top:6px}
+  .ss-shell .ss-workspace{padding:6px}
+  .ss-shell .ss-main-content{padding:12px 10px max(16px,env(safe-area-inset-bottom));min-height:calc(100dvh - 56px)}
+  .ss-shell .ss-page-head{margin-bottom:12px}
+  .ss-shell .ss-page-head h1{font-size:clamp(23px,5.6vw,30px);line-height:1.18;letter-spacing:-.65px}
+  .ss-shell .ss-page-head p{font-size:13px;margin-top:4px}
+  .ss-shell .ss-kicker{font-size:10px;letter-spacing:1.2px}
+  .ss-shell .ss-demo-banner{display:grid;gap:3px;padding:9px 10px;margin-bottom:12px;font-size:12px;line-height:1.45;border-radius:10px}
+  .ss-shell .ss-demo-banner strong{white-space:normal}
+  .ss-shell .ss-hero{padding:16px 14px;gap:8px;margin-bottom:14px;border-radius:13px;min-height:0}
+  .ss-shell .ss-hero h1{font-size:clamp(24px,6.1vw,34px);line-height:1.16;letter-spacing:-.8px}
+  .ss-shell .ss-hero p{font-size:13px;margin:8px 0 12px;line-height:1.5}
+  .ss-shell .ss-actions{gap:7px}
+  .ss-shell .ss-primary,.ss-shell .ss-secondary{padding:9px 11px;min-height:44px;font-size:13px;max-width:100%;white-space:normal}
+  .ss-shell .ss-icon{min-height:44px;width:44px}
+  .ss-shell .ss-page-actions{margin-bottom:12px}
+  .ss-shell .ss-section-head{gap:8px;margin-bottom:9px}
+  .ss-shell .ss-section-head h2,.ss-shell .ss-card-title,.ss-shell .ss-panel h2{font-size:16px}
+  .ss-shell .ss-section-head p{font-size:12px}
+  .ss-shell .ss-kpis,.ss-shell .ss-metric-grid,.ss-shell .p7-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+  .ss-shell .ss-kpi,.ss-shell .ss-mini-kpi{padding:11px 10px;border-radius:11px}
+  .ss-shell .ss-kpi>div{font-size:12px;gap:5px;line-height:1.35}
+  .ss-shell .ss-kpi>div>span{min-width:0;overflow-wrap:anywhere}
+  .ss-shell .ss-kpi svg{width:26px;height:26px;padding:5px;flex:none}
+  .ss-shell .ss-kpi strong,.ss-shell .p7-kpi strong{font-size:clamp(18px,4.7vw,25px);line-height:1.2;letter-spacing:-.45px;margin:7px 0 2px;overflow-wrap:anywhere}
+  .ss-shell .ss-kpi small{font-size:11px;line-height:1.4;margin-top:4px}
+  .ss-shell .ss-mini-kpi strong,.ss-shell .ss-mini-kpi p:last-child:not(:first-child){font-size:clamp(18px,4.6vw,23px);line-height:1.25;margin-top:4px}
+  .ss-shell .ss-panel,.ss-shell .ss-chart-card{padding:12px;border-radius:12px;min-width:0}
+  .ss-shell .ss-overview-grid,.ss-shell .ss-chart-grid,.ss-shell .ss-product-chart-grid,.ss-shell .ss-forecast-grid,.ss-shell .ss-settings-grid,.ss-shell .p7-grid{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+  .ss-shell .ss-chart-heading{gap:8px;margin-bottom:10px}
+  .ss-shell .ss-chart-heading h2,.ss-shell .ss-product-chart h2{font-size:15px}
+  .ss-shell .ss-chart-expand{width:44px;height:44px;flex:none}
+  .ss-shell .ss-chart-body,.ss-shell .ss-product-chart-grid>.ss-chart-card:last-child .ss-chart-body{height:clamp(205px,54vw,270px)}
+  .ss-shell .ss-chart-large{height:clamp(230px,50vh,420px);min-height:230px}
+  .ss-shell .ss-empty,.ss-shell .ss-business-empty,.ss-shell .ss-eval-empty{min-height:110px;padding:12px}
+  .ss-shell .ss-list-row{gap:8px;padding:9px 0}
+  .ss-shell .ss-list-row>div{min-width:0;overflow-wrap:anywhere}
+  .ss-shell .ss-list-row .ss-tag,.ss-shell .ss-list-row .ss-low{flex:none}
+  .ss-shell .ss-content.space-y-5>:not([hidden])~:not([hidden]){margin-top:12px}
+  .ss-shell .ss-business.space-y-4>:not([hidden])~:not([hidden]){margin-top:10px}
+  .ss-shell .ss-forecast-grid>div{min-width:0;padding:12px}
+  .ss-shell .ss-forecast-grid .ss-card-heading{margin-bottom:10px;padding-bottom:10px}
+  .ss-shell .ss-forecast-grid .grid.gap-4{gap:10px}
+  .ss-shell .ss-forecast-grid .grid>.p-4{padding:11px}
+  .ss-shell .ss-forecast-value{font-size:clamp(25px,7vw,34px);overflow-wrap:anywhere}
+  .ss-shell .ss-forecast-details,.ss-shell .ss-disclosure{padding:10px}
+  .ss-shell .ss-forecast-details>label{margin-bottom:6px}
+  .ss-shell .ss-forecast-details>label select{flex:none}
+  .ss-shell .ss-planning{padding:10px;gap:9px;border-radius:10px;min-width:0}
+  .ss-shell .ss-planning-header{gap:7px}
+  .ss-shell .ss-planning-title{min-width:0;flex:1;gap:7px}
+  .ss-shell .ss-planning-title svg{width:29px;height:29px;padding:5px}
+  .ss-shell .ss-planning h3{font-size:15px;line-height:1.3}
+  .ss-shell .ss-planning-metrics{gap:6px}
+  .ss-shell .ss-planning-metrics>div,.ss-shell .ss-planning-watch{padding:8px}
+  .ss-shell .ss-planning-metrics strong{font-size:clamp(16px,4.6vw,21px);line-height:1.3}
+  .ss-shell .ss-planning p,.ss-shell .ss-planning li{line-height:1.5}
+  .ss-shell .ss-planning-header button{min-height:44px}
+  .ss-shell .ss-forecast-history{margin-top:12px;padding-top:10px}
+  .ss-shell .ss-filterbar{gap:7px;padding:8px}
+  .ss-shell .ss-filter-field{flex:1 1 120px;min-width:0;max-width:100%}
+  .ss-shell .ss-filter-field input,.ss-shell .ss-filter-field select{width:100%;min-width:0}
+  .ss-shell .ss-filterbar input[aria-label="Search products"]{flex:1 1 100%;min-width:0}
+  .ss-shell .ss-main-content input:not([type=checkbox]):not([type=file]),.ss-shell .ss-main-content select,.ss-shell .ss-main-content textarea{font-size:16px;min-width:0;max-width:100%;min-height:44px}
+  .ss-shell .ss-main-content textarea{min-height:88px}
+  .ss-shell .ss-main-content .ss-table-scroll,.ss-shell .p7-table,.ss-shell .ss-ai-table{width:100%;max-width:100%;min-width:0;overflow:auto;scrollbar-gutter:auto;overscroll-behavior-x:contain}
+  .ss-shell .ss-table-scroll{max-height:420px}
+  .ss-shell .ss-main-content .ss-table-scroll th,.ss-shell .p7-table th{padding:9px 8px;font-size:11px}
+  .ss-shell .ss-main-content .ss-table-scroll td,.ss-shell .p7-table td{padding:8px;font-size:12px;line-height:1.4}
+  .ss-shell .ss-main-content .ss-month-table table{min-width:350px}
+  .ss-shell .ss-forecast-history .ss-table-scroll table{min-width:240px}
+  .ss-shell .ss-forecast-history .ss-table-scroll{max-height:250px}
+  .ss-shell .ss-product-avatar{width:28px;height:28px}
+  .ss-shell .ss-product-cell{gap:6px}
+  .ss-shell .ss-danger-action{min-height:44px;min-width:44px}
+  .ss-shell .ss-chat{min-height:0;gap:0}
+  .ss-shell .ss-chat-history{height:clamp(250px,42vh,420px);padding:8px;gap:9px}
+  .ss-shell .ss-message,.ss-shell .ss-ai-workspace .ss-message.bot{max-width:100%;min-width:0;padding:10px 11px}
+  .ss-shell .ss-ai-modebar{padding:9px;gap:7px;flex-wrap:wrap}
+  .ss-shell .ss-ai-welcome{padding:12px;gap:7px}
+  .ss-shell .ss-ai-welcome h3{font-size:18px}
+  .ss-shell .ss-ai-reply{font-size:13px;line-height:1.55}
+  .ss-shell .ss-ai-reply h3{font-size:15px}
+  .ss-shell .ss-ai-copy{min-height:44px;min-width:44px;justify-content:center}
+  .ss-shell .ss-ai-notice{margin:6px 0 9px}
+  .ss-shell .ss-ai-quick{margin-top:9px}
+  .ss-shell .ss-ai-quick .ss-suggestions{gap:6px;margin-top:6px}
+  .ss-shell .ss-ai-quick .ss-secondary{font-size:12px}
+  .ss-shell .ss-chat-form{display:flex;align-items:stretch;flex-wrap:nowrap;gap:6px;margin:10px 0}
+  .ss-shell .ss-chat-form input{flex:1 1 0;width:0;min-height:44px;padding:8px}
+  .ss-shell .ss-chat-form button{flex:none;min-height:44px;white-space:nowrap}
+  .ss-shell .p7-root{gap:12px}
+  .ss-shell .p7-hero{gap:8px;padding:14px;border-radius:12px}
+  .ss-shell .p7-hero h1{font-size:clamp(23px,5.7vw,30px);margin:5px 0}
+  .ss-shell .p7-hero p{font-size:13px}
+  .ss-shell .p7-hero>svg{width:40px;height:40px;padding:8px;flex:none}
+  .ss-shell .p7-controls{gap:9px;align-items:stretch}
+  .ss-shell .p7-filter-title{min-width:0;flex:1 1 100%}
+  .ss-shell .p7-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
+  .ss-shell .p7-filters label{min-width:0}
+  .ss-shell .p7-filters input{width:100%;padding:8px 6px}
+  .ss-shell .p7-horizon{width:100%}
+  .ss-shell .p7-panel-head{margin-bottom:10px}
+  .ss-shell .p7-chart{height:clamp(205px,56vw,280px)}
+  .ss-shell .p7-report-grid,.ss-shell .p7-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .ss-shell .p7-report-choice{padding:10px;min-height:0;gap:5px;border-radius:10px;overflow-wrap:anywhere}
+  .ss-shell .p7-report-choice strong{font-size:13px}
+  .ss-shell .p7-report-choice small{font-size:11px}
+  .ss-shell .p7-report-choice svg{width:22px}
+  .ss-shell .p7-facts>div{padding:9px}
+  .ss-shell .p7-facts strong{font-size:16px}
+  .ss-shell .p7-export-head{gap:8px;margin-bottom:9px}
+  .ss-shell .p7-preview{margin-top:12px;padding-top:12px}
+  .ss-shell .ss-theme-grid{gap:8px}
+  .ss-shell .ss-theme-preview{height:76px}
+  .ss-shell .ss-entry{padding:12px 0}
+  .ss-shell .ss-entry h1{font-size:25px!important}
+  .ss-shell .ss-entry>div:first-child p{margin-bottom:14px;font-size:13px}
+  .ss-shell .ss-entry-wrap{width:100%;padding:8px;margin-bottom:12px}
+  .ss-shell .ss-entry-wrap>div{padding:12px}
+  .ss-shell .ss-entry .ss-actions{justify-content:center;margin-bottom:12px}
+  .ss-shell .ss-main-content .fixed.inset-0{padding:10px;align-items:safe center;overscroll-behavior:contain}
+  .ss-shell .ss-main-content .fixed.inset-0>div{width:min(100%,600px);max-width:100%;max-height:calc(100dvh - 20px);padding:14px}
+  .ss-shell .ss-main-content .fixed.inset-0>div>button.absolute{min-width:44px;min-height:44px;display:grid;place-items:center}
+  .ss-shell .ss-main-content>.ss-footer{margin-top:18px;padding-top:12px;gap:4px}
+}
+@media(max-width:360px){
+  .ss-shell .ss-topbar .ss-primary{padding:8px;gap:4px}
+  .ss-shell .ss-topbar .ss-primary span{font-size:11px}
+  .ss-shell .ss-kpi,.ss-shell .ss-mini-kpi{padding:9px 8px}
+  .ss-shell .ss-kpi svg{width:23px;height:23px;padding:4px}
+  .ss-shell .ss-planning-header button{width:100%;justify-content:center}
+  .ss-shell .p7-filters{grid-template-columns:minmax(0,1fr)}
+  .ss-shell .ss-chat-form button{padding:8px}
+}
