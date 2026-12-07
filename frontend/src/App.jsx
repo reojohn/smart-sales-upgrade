@@ -2,6 +2,7 @@ import React, {Suspense, lazy, useEffect, useState} from "react";
 import {BrowserRouter, Routes, Route, NavLink, Link, useLocation, Navigate} from "react-router-dom";
 import {HomeIcon, ChartBarIcon, CubeIcon, ReceiptPercentIcon, ArrowsRightLeftIcon, CpuChipIcon, Cog6ToothIcon, PlusIcon, Bars3Icon, XMarkIcon, SunIcon, MoonIcon, ChevronDoubleLeftIcon, ChevronDoubleRightIcon, PresentationChartLineIcon, ChartPieIcon, DocumentChartBarIcon} from "@heroicons/react/24/outline";
 import "./index.css";
+import LandingPage from "./pages/LandingPage";
 const Entry=lazy(()=>import("./components/HomePage"));
 const Dashboard=lazy(()=>import("./pages/Dashboard"));
 const Products=lazy(()=>import("./pages/ProductPredictions"));
@@ -10,7 +11,7 @@ const Business=lazy(()=>import("./components/BusinessPanel"));
 const Overview=lazy(()=>import("./pages/Overview"));
 const Insights=lazy(()=>import("./pages/Insights"));
 const links=[["Workspace",[
- ["/","Overview",HomeIcon],["/dashboard","Sales forecasting",ChartBarIcon],["/inventory","Inventory",CubeIcon],["/transactions","Transactions",ReceiptPercentIcon],["/movements","Stock movements",ArrowsRightLeftIcon]
+ ["/overview","Overview",HomeIcon],["/dashboard","Sales forecasting",ChartBarIcon],["/inventory","Inventory",CubeIcon],["/transactions","Transactions",ReceiptPercentIcon],["/movements","Stock movements",ArrowsRightLeftIcon]
 ]],["Intelligence",[
  ["/analytics","Business analytics",ChartPieIcon],["/product_predictions","Product forecasts",PresentationChartLineIcon],["/chatbot","AI assistant",CpuChipIcon],["/reports","Reports",DocumentChartBarIcon]
 ]],["Preferences",[["/settings","Settings",Cog6ToothIcon]]]];
@@ -41,8 +42,8 @@ function Shell(){
   <a href="#main-content" className="ss-skip" onClick={e=>{e.preventDefault();document.getElementById("main-content")?.focus()}}>Skip to content</a>
   {menu&&<button className="ss-scrim" aria-label="Close navigation" onClick={()=>setMenu(false)}/>}
   <aside className="ss-sidebar" aria-label="Main navigation">
-    <Link to="/" className="ss-brand" aria-label="SmartSales overview"><img className="ss-brand-icon" src="/smartsales-brand.png" alt="" width={42} height={42} style={{display:"block",objectFit:"contain",background:"transparent",border:0}}/><span className="ss-brand-copy"><strong>Smart<span>Sales</span></strong><small>SALES INTELLIGENCE</small></span></Link>
-    <div className="ss-nav-scroll">{links.map(([group,items])=><div className="ss-nav-group" key={group}><p>{group}</p>{items.map(([path,name,Icon])=><NavLink key={path} to={path} end={path==="/"} title={name} className={({isActive})=>`ss-nav-link ${isActive?"active":""}`}><Icon/><span>{name}</span></NavLink>)}</div>)}</div>
+    <Link to="/" className="ss-brand" aria-label="SmartSales landing page"><img className="ss-brand-icon" src="/smartsales-brand.png" alt="" width={42} height={42} style={{display:"block",objectFit:"contain",background:"transparent",border:0}}/><span className="ss-brand-copy"><strong>Smart<span>Sales</span></strong><small>SALES INTELLIGENCE</small></span></Link>
+    <div className="ss-nav-scroll">{links.map(([group,items])=><div className="ss-nav-group" key={group}><p>{group}</p>{items.map(([path,name,Icon])=><NavLink key={path} to={path} end={path==="/overview"} title={name} className={({isActive})=>`ss-nav-link ${isActive?"active":""}`}><Icon/><span>{name}</span></NavLink>)}</div>)}</div>
     <div className="ss-sidebar-bottom"><div className="ss-workspace"><span className="ss-dot"/><span>SmartSales workspace<small>{workspace?.synthetic?"Synthetic demo":"JSON storage"}</small></span></div><button className="ss-nav-link ss-collapse" title="Toggle sidebar" onClick={()=>setCompact(v=>!v)} aria-label="Toggle sidebar" aria-expanded={!compact}>{compact?<ChevronDoubleRightIcon/>:<ChevronDoubleLeftIcon/>}<span>Collapse sidebar</span></button></div>
   </aside>
   <div className="ss-main">
@@ -50,8 +51,8 @@ function Shell(){
    <main id="main-content" className="ss-main-content" tabIndex={-1}>
     {workspace?.synthetic&&<div className="ss-demo-banner" role="status"><strong>{readOnly?"Public demo · Read-only":"Local demo · Editable"}</strong><span>Synthetic sample records — not your actual store data. {readOnly?"Explore forecasts, analytics and reports.":"Changes stay in the separate demo workspace."}</span></div>}
     {!workspace?<section className="ss-panel" role="status"><h2>{workspaceError?"Workspace unavailable":"Connecting to workspace…"}</h2><p>{workspaceError||"Verifying the correct backend and data mode."}</p>{workspaceError&&<button className="ss-secondary" onClick={()=>setAttempt(v=>v+1)}>Retry</button>}</section>:<Suspense fallback={<div className="ss-empty" role="status">Loading SmartSales…</div>}><Routes>
-     <Route path="/" element={<Overview/>}/>
-     <Route path="/entry" element={readOnly?<Navigate to="/" replace/>:<Entry key={loc.key}/>}/>
+     <Route path="/overview" element={<Overview/>}/>
+     <Route path="/entry" element={readOnly?<Navigate to="/overview" replace/>:<Entry key={loc.key}/>}/>
      <Route path="/dashboard" element={<><PageHead title="Sales forecasting" subtitle="Review historical revenue and plan ahead with sales forecasts."/><Dashboard readOnly={readOnly}/></>}/>
      <Route path="/inventory" element={<><PageHead title="Inventory" subtitle="Manage catalog details, prices and stock thresholds."/>{!readOnly&&<div className="ss-actions ss-page-actions"><Link className="ss-primary" to="/entry" state={{mode:"product-sales"}}>Add product</Link><Link className="ss-secondary" to="/entry" state={{mode:"restock"}}>Restock inventory</Link></div>}<Business key="inventory" view="inventory" readOnly={readOnly}/></>}/>
      <Route path="/transactions" element={<><PageHead title="Transactions" subtitle="Recorded sales, revenue and known-cost gross profit."/>{!readOnly&&<div className="ss-actions ss-page-actions"><Link className="ss-primary" to="/entry" state={{mode:"sale"}}>Record sale</Link></div>}<Business key="transactions" view="transactions"/></>}/>
@@ -62,7 +63,7 @@ function Shell(){
      <Route path="/model-performance" element={<Navigate to="/dashboard" replace/>}/>
      <Route path="/reports" element={<Insights key="reports" view="reports"/>}/>
      <Route path="/settings" element={<><PageHead title="Settings" subtitle="Personalize this browser’s workspace."/><div className="ss-settings-grid"><section className="ss-panel"><h2>Appearance</h2><p>Choose how your workspace looks on this device.</p><div className="ss-theme-grid">{["dark","light"].map(mode=><button key={mode} className={`ss-theme-option ${theme===mode?"selected":""}`} onClick={()=>setTheme(mode)} aria-pressed={theme===mode}><span className={`ss-theme-preview ${mode}`} aria-hidden="true"><i/><b><em/><em/><em/></b></span><strong>{mode==="dark"? "Midnight":"Daylight"}</strong><small>{theme===mode?"Active theme":"Select theme"}</small></button>)}</div></section><section className="ss-panel"><h2>Workspace preferences</h2><p>Manage navigation and local appearance.</p><div className="ss-list-row"><div><strong>Compact navigation</strong><small>Use an icon-only sidebar on desktop.</small></div><button className="ss-secondary" aria-pressed={compact} onClick={()=>setCompact(v=>!v)}>{compact?"On":"Off"}</button></div><div className="ss-list-row"><div><strong>Storage engine</strong><small>JSON · existing records remain unchanged.</small></div><span className="ss-tag">JSON</span></div></section></div></>}/>
-     <Route path="*" element={<Navigate to="/" replace/>}/>
+     <Route path="*" element={<Navigate to="/overview" replace/>}/>
     </Routes></Suspense>}
     <footer className="ss-footer">SmartSales · Sales intelligence & forecasting <span>Workspace</span></footer>
    </main>
@@ -70,4 +71,8 @@ function Shell(){
  </div>
 }
 export function PageHead({title,subtitle}){return <div className="ss-page-head"><div className="ss-kicker">SMARTSALES / WORKSPACE</div><h1>{title}</h1><p>{subtitle}</p></div>}
-export default function App(){return <BrowserRouter><Shell/></BrowserRouter>}
+function AppRoutes(){
+ const {pathname}=useLocation();
+ return pathname==="/" ? <LandingPage/> : <Shell/>;
+}
+export default function App(){return <BrowserRouter><AppRoutes/></BrowserRouter>}
