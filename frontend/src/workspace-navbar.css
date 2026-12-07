@@ -1,0 +1,29 @@
+/* Workspace topbar: return to the public landing page. */
+.ss-shell .ss-topbar .ss-back-link {
+  flex: 0 0 auto;
+  min-height: 40px;
+  gap: 7px;
+  padding: 9px 12px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.ss-shell .ss-topbar .ss-back-link svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+.ss-shell .ss-topbar .ss-back-link:focus-visible {
+  outline: 2px solid var(--accent, #48d0e2);
+  outline-offset: 2px;
+}
+@media (max-width: 1050px) {
+  .ss-shell .ss-topbar .ss-back-link {
+    width: 44px;
+    min-height: 44px;
+    padding: 8px;
+    gap: 0;
+  }
+  .ss-shell .ss-topbar .ss-back-link span {
+    display: none;
+  }
+}
